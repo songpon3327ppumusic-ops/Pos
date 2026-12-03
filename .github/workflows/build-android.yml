@@ -71,7 +71,7 @@ jobs:
           exit 1
 
       - name: Upload debug APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: storeflow-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
@@ -109,7 +109,7 @@ jobs:
 
       - name: Upload signed Release APK
         if: ${{ steps.signing.outputs.available == 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: storeflow-release-apk
           path: android/app/build/outputs/apk/release/app-release.apk
@@ -118,7 +118,7 @@ jobs:
 
       - name: Upload Release AAB
         if: ${{ steps.signing.outputs.available == 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: storeflow-release-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
